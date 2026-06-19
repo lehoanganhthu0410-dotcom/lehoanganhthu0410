@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 6 - CRUD Todos DummyJSON</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Bài 6 - Fake REST API</p>
+                <h1>Quản lý công việc Todos</h1>
+                <p class="subtitle">
+                    Thực hiện đầy đủ chức năng CRUD với dữ liệu từ DummyJSON: thêm, xem, sửa và xóa công việc.
+                </p>
+            </div>
+            <div class="api-card">
+                <span>API đang dùng</span>
+                <strong>https://dummyjson.com/todos</strong>
+            </div>
+        </header>
+
+        <main>
+            <section class="panel form-panel">
+                <div class="section-title">
+                    <h2 id="formTitle">Thêm công việc mới</h2>
+                    <button class="btn ghost hidden" id="btnCancelEdit" type="button">Hủy sửa</button>
+                </div>
+
+                <form id="todoForm">
+                    <input type="hidden" id="todoId" />
+
+                    <div class="form-grid">
+                        <div class="form-group wide">
+                            <label for="todoInput">Tên công việc</label>
+                            <input
+                                type="text"
+                                id="todoInput"
+                                placeholder="Ví dụ: Learn JavaScript Fetch API"
+                                autocomplete="off"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userIdInput">User ID</label>
+                            <input type="number" id="userIdInput" min="1" value="1" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="completedInput">Trạng thái</label>
+                            <select id="completedInput">
+                                <option value="false">Chưa hoàn thành</option>
+                                <option value="true">Đã hoàn thành</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn primary" id="btnSubmit" type="submit">Thêm công việc</button>
+                </form>
+            </section>
+
+            <section class="toolbar panel">
+                <div class="search-box">
+                    <label for="searchInput">Tìm kiếm</label>
+                    <input type="text" id="searchInput" placeholder="Nhập tên công việc cần tìm..." />
+                </div>
+
+                <div class="filter-box">
+                    <label for="statusFilter">Lọc trạng thái</label>
+                    <select id="statusFilter">
+                        <option value="all">Tất cả</option>
+                        <option value="done">Đã hoàn thành</option>
+                        <option value="doing">Chưa hoàn thành</option>
+                    </select>
+                </div>
+
+                <button class="btn secondary" id="btnReload" type="button">Tải lại dữ liệu</button>
+            </section>
+
+            <section class="stats">
+                <article class="stat-card">
+                    <span>Tổng công việc</span>
+                    <strong id="totalCount">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Đã hoàn thành</span>
+                    <strong id="doneCount">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Chưa hoàn thành</span>
+                    <strong id="doingCount">0</strong>
+                </article>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="section-title">
+                    <h2>Danh sách công việc</h2>
+                    <p id="message" class="message">Đang tải dữ liệu...</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Công việc</th>
+                                <th>User ID</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todoTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
